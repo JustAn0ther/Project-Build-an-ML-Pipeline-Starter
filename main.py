@@ -35,25 +35,37 @@ def go(config: DictConfig):
     # Move to a temporary directory
     with tempfile.TemporaryDirectory() as tmp_dir:
 
+        etl = config["etl"]
+
         if "download" in active_steps:
-            # Download file and load in W&B
+            # Download the raw dataset and upload it to W&B
             _ = mlflow.run(
                 f"{config['main']['components_repository']}/get_data",
                 "main",
                 env_manager="conda",
                 parameters={
-                    "sample": config["etl"]["sample"],
-                    "artifact_name": "sample.csv",
-                    "artifact_type": "raw_data",
-                    "artifact_description": "Raw file as downloaded"
+                    "sample": etl["sample"],
+                    "artifact_name": etl["raw_artifact"],
+                    "artifact_type": etl["raw_type"],
+                    "artifact_description": etl["raw_description"],
                 },
             )
 
         if "basic_cleaning" in active_steps:
-            ##################
-            # Implement here #
-            ##################
-            pass
+            # Remove price outliers and convert review dates
+            _ = mlflow.run(
+                "src/basic_cleaning",
+                "main",
+                env_manager="conda",
+                parameters={
+                    "input_artifact": etl["cleaning_input"],
+                    "output_artifact": etl["clean_artifact"],
+                    "output_type": etl["clean_type"],
+                    "output_description": etl["clean_description"],
+                    "min_price": etl["min_price"],
+                    "max_price": etl["max_price"],
+                },
+            )
 
         if "data_check" in active_steps:
             ##################

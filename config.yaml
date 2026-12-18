@@ -9,6 +9,13 @@ etl:
   sample: "sample1.csv"
   min_price: 10  # dollars
   max_price: 350  # dollars
+  raw_artifact: "sample.csv"
+  raw_type: "raw_data"
+  raw_description: "Raw file as downloaded"
+  cleaning_input: "${etl.raw_artifact}:latest"
+  clean_artifact: "clean_sample.csv"
+  clean_type: "clean_sample"
+  clean_description: "Data with price outliers removed"
 data_check:
   kl_threshold: 0.2
 modeling:
