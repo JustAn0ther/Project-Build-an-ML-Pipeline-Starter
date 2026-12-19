@@ -17,6 +17,8 @@ etl:
   clean_type: "clean_sample"
   clean_description: "Data with price outliers removed"
 data_check:
+  csv: "${etl.clean_artifact}:latest"
+  ref: "${etl.clean_artifact}:reference"
   kl_threshold: 0.2
 modeling:
   # Fraction of data to use for test (the remaining will be used for train and validation)

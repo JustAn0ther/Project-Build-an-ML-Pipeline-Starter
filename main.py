@@ -68,10 +68,19 @@ def go(config: DictConfig):
             )
 
         if "data_check" in active_steps:
-            ##################
-            # Implement here #
-            ##################
-            pass
+            # Validate the cleaned dataset against the reference dataset
+            _ = mlflow.run(
+                "src/data_check",
+                "main",
+                env_manager="conda",
+                parameters={
+                    "csv": config["data_check"]["csv"],
+                    "ref": config["data_check"]["ref"],
+                    "kl_threshold": config["data_check"]["kl_threshold"],
+                    "min_price": etl["min_price"],
+                    "max_price": etl["max_price"],
+                },
+            )
 
         if "data_split" in active_steps:
             ##################
