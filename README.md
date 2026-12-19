@@ -1,3 +1,52 @@
+# NYC Airbnb Rental Price Prediction Pipeline
+
+## Project Links
+
+- [GitHub Repository](https://github.com/JustAn0ther/Project-Build-an-ML-Pipeline-Starter)
+- [Weights & Biases Project](https://forge.coreweave.com/wandb/mvazquez2234-western-governors-university/nyc_airbnb?nw=nwusermvazquez2234)
+
+## Project Overview
+
+This project implements a reusable machine learning pipeline to predict
+nightly Airbnb rental prices in New York City. The pipeline automates
+data collection, cleaning, validation, splitting, model training and
+evaluation using MLflow, Hydra and Weights & Biases.
+
+## Model Performance
+
+Four random forest configurations were evaluated. The model with the
+lowest validation mean absolute error was selected for testing.
+
+Selected hyperparameters:
+
+- n_estimators: 200
+- max_depth: 50
+
+| Dataset | MAE | R² |
+|---------|-----|-----|
+| Validation | 34.18426 | 0.55062 |
+| Test | 33.84692 | 0.56193 |
+
+The test results were comparable to the validation results, indicating
+no obvious evidence of overfitting.
+
+## Releases
+
+### 1.0.0
+
+Initial pipeline release. Running the pipeline on sample2.csv resulted
+in a geographical boundary validation failure caused by a listing
+outside the permitted geographical area.
+
+### 1.0.1
+
+Added geographical filtering during data cleaning. The updated pipeline
+successfully passed data validation and trained a new model using
+sample2.csv.
+
+---
+
+
 # Build an ML Pipeline for Short-Term Rental Prices in NYC
 You are working for a property management company renting rooms and properties for short periods of 
 time on various rental platforms. You need to estimate the typical price for a given property based 
