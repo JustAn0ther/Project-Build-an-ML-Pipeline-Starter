@@ -123,12 +123,16 @@ def go(config: DictConfig):
             )
 
         if "test_regression_model" in active_steps:
-
-            ##################
-            # Implement here #
-            ##################
-
-            pass
+            # Evaluate the production model against the reserved test dataset
+            _ = mlflow.run(
+                f"{config['main']['components_repository']}/test_regression_model",
+                "main",
+                env_manager="conda",
+                parameters={
+                    "mlflow_model": config["testing"]["mlflow_model"],
+                    "test_dataset": config["testing"]["test_dataset"],
+                },
+            )
 
 
 if __name__ == "__main__":
